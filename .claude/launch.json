@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "4d-consig",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["D:/Dev/4d-sites/4d-consig/node_modules/vite/bin/vite.js", "--config", "D:/Dev/4d-sites/_dev-configs/consig.vite.config.mjs"],
+      "port": 5200
+    }
+  ]
+}

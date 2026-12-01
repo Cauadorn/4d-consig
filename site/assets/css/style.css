@@ -153,8 +153,13 @@ button { font: inherit; cursor: pointer; }
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .35s, box-shadow .35s, backdrop-filter .35s; }
 .nav__inner { display: flex; align-items: center; gap: 32px; height: 76px; }
 .nav.is-scrolled { background: rgba(5, 8, 24, .82); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line-light); }
-.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--white); }
 .brand img { width: auto; height: 34px; }
+/* PROPOSTA de logo: bloco azul 4D + "Consig" (mesmo sistema de Travel, Hotelaria e Eventos) */
+.brand__tile { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9.5px; background: var(--blue); flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.brand__tile svg { width: 22px; height: auto; fill: var(--white); }
+.brand__word { font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 650; font-size: 25px; line-height: 1; letter-spacing: -.035em; color: inherit; transform: translateY(-1px); }
+.nav--light .brand { color: var(--ink); }
 .nav__links { display: flex; gap: 30px; margin-left: auto; }
 .nav__links a { color: rgba(255, 255, 255, .78); text-decoration: none; font-size: 15px; font-weight: 500; position: relative; padding: 6px 0; transition: color .2s; }
 .nav__links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px; background: var(--blue-300); transition: right .35s var(--ease); }
@@ -329,10 +334,18 @@ button { font: inherit; cursor: pointer; }
 .about__photo figcaption b { font-family: var(--display); font-variation-settings: "wdth" 122; font-weight: 900; font-size: 40px; line-height: 1; letter-spacing: -.04em; }
 .about__photo figcaption .mono { font-size: 10px; color: var(--muted-light); }
 
-.clients { margin-top: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 22px 0; border-block: 1px solid rgba(255, 255, 255, .28); }
-.clients__label { color: rgba(255, 255, 255, .7); font-size: 11px; }
-.clients ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 34px; }
-.clients li { font-family: var(--display); font-variation-settings: "wdth" 120; font-weight: 850; font-size: clamp(18px, 2vw, 26px); letter-spacing: -.02em; opacity: .92; }
+/* Clientes: logos oficiais (versão para fundo escuro) numa grade 4 × 2 com fios finos */
+.clients { margin: clamp(48px, 6vw, 80px) 0 clamp(36px, 4vw, 56px); }
+.clients__label { display: block; color: rgba(255, 255, 255, .7); font-size: 11px; margin-bottom: 18px; }
+.clients__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255, 255, 255, .28); border-left: 1px solid rgba(255, 255, 255, .28); }
+.clients__grid li {
+  display: grid; place-items: center; min-height: clamp(96px, 9vw, 128px); padding: 20px 24px;
+  border-right: 1px solid rgba(255, 255, 255, .28); border-bottom: 1px solid rgba(255, 255, 255, .28);
+  transition: background .4s var(--ease);
+}
+.clients__grid li:hover { background: rgba(255, 255, 255, .06); }
+.clients__grid img { height: var(--h, 36px); width: auto; max-width: 100%; object-fit: contain; }
+.clients__word { font-family: var(--display); font-variation-settings: "wdth" 120; font-weight: 850; font-size: clamp(18px, 1.8vw, 24px); letter-spacing: -.02em; }
 
 .about__proofs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
 .about__proofs li { padding: 28px 28px 8px 0; position: relative; }
@@ -340,6 +353,15 @@ button { font: inherit; cursor: pointer; }
 .proof__n { color: rgba(255, 255, 255, .6); }
 .about__proofs h3 { font-size: 21px; line-height: 1.2; font-weight: 750; margin: 18px 0 10px; letter-spacing: -.01em; }
 .about__proofs p { color: rgba(255, 255, 255, .8); font-size: 15.5px; }
+
+/* Fotos reais de eventos de clientes */
+.backstage { margin-top: clamp(48px, 6vw, 72px); padding-bottom: 28px; }
+.backstage__label { display: block; color: rgba(255, 255, 255, .7); font-size: 11px; margin-bottom: 18px; }
+.backstage__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 20px); }
+.backstage__grid li { border-radius: calc(var(--radius) * .7); overflow: hidden; aspect-ratio: 3 / 4; box-shadow: 0 40px 70px -40px rgba(2, 6, 40, .8); }
+.backstage__grid li:nth-child(even) { transform: translateY(28px); }
+.backstage__grid img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.backstage__grid li:hover img { transform: scale(1.05); }
 
 .about__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 56px; padding: 26px 28px; border-radius: var(--radius); background: rgba(5, 8, 24, .22); border: 1px solid rgba(255, 255, 255, .2); }
 .about__quote { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.35; max-width: 44ch; color: rgba(255, 255, 255, .85); }
@@ -735,6 +757,12 @@ button { font: inherit; cursor: pointer; }
   .meter__n { font-size: 30px; }
   .meter__bar { height: 60px; }
   .stage::before { inset: 0 -10px; }
+  .clients__grid { grid-template-columns: 1fr 1fr; }
+  .backstage__grid { grid-template-columns: 1fr 1fr; }
+  .backstage__grid li:nth-child(even) { transform: translateY(20px); }
+  .clients__grid li { min-height: 88px; padding: 16px 14px; }
+  .clients__grid img { height: calc(var(--h, 36px) * .78); }
+  .clients__word { font-size: 16px; white-space: nowrap; }
   .about__proofs { grid-template-columns: 1fr; }
   .about__proofs li, .about__proofs li + li { padding: 24px 0 4px; border-left: 0; }
   .about__proofs li + li { border-top: 1px solid rgba(255, 255, 255, .28); margin-top: 20px; }
